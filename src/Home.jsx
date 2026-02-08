@@ -4,6 +4,7 @@ import { FaWhatsapp, FaInstagram, FaFacebookF } from "react-icons/fa";
 // import GheeBottle from "./assets/ghee-bottle.png";
 import GheeBottle from "./assets/ghee-bottle.png";
 
+
 /* ================= ANIMATIONS ================= */
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
