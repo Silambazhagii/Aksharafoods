@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FaWhatsapp, FaInstagram, FaFacebookF } from "react-icons/fa";
-// import GheeBottle from "./assets/ghee-bottle.png";
 import GheeBottle from "./assets/ghee-bottle.png";
 
 
@@ -21,7 +20,7 @@ function SocialLinks() {
   return (
     <div className="flex items-center gap-5 mt-8">
       <a
-        href="https://wa.me/919876543210"
+        href="https://wa.me/7806807919"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp"
@@ -330,7 +329,7 @@ export default function Home() {
               📍 Settikarai, Dharmapuri, TamilNadu - 636704
               <br />
               📧 admin@aksharafoods.com <br />
-              📞 +91 98765 43210
+              📞 +7806807919
             </p>
           </div>
         </div>
@@ -343,7 +342,7 @@ export default function Home() {
 
       {/* ================= FLOATING WHATSAPP ================= */}
       <a
-        href="https://wa.me/919876543210"
+        href="https://wa.me/7806807919"
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-green-600 text-white
