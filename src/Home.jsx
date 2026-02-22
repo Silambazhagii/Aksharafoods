@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { FaWhatsapp, FaInstagram, FaFacebookF } from "react-icons/fa";
+import { FaWhatsapp } from "react-icons/fa";
 import GheeBottle from "./assets/ghee-bottle.png";
-
-
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 /* ================= ANIMATIONS ================= */
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -15,51 +15,11 @@ const staggerContainer = {
   visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
 };
 
-/* ================= SOCIAL LINKS ================= */
-function SocialLinks() {
-  return (
-    <div className="flex items-center gap-5 mt-8">
-      <a
-        href="https://wa.me/7806807919"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="WhatsApp"
-        className="w-12 h-12 rounded-full bg-green-600 text-white flex items-center justify-center
-                   hover:scale-110 hover:shadow-xl hover:shadow-green-500/40 transition-all"
-      >
-        <FaWhatsapp size={22} />
-      </a>
-
-      <a
-        href="https://www.instagram.com/aksharafoods_999"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Instagram"
-        className="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 via-purple-500 to-orange-500
-                   text-white flex items-center justify-center
-                   hover:scale-110 hover:shadow-xl hover:shadow-pink-500/40 transition-all"
-      >
-        <FaInstagram size={22} />
-      </a>
-
-      <a
-        href="https://www.facebook.com/share/1FXC6FGzXX/?mibextid=wwXIfr&wa_status_inline=true"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Facebook"
-        className="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center
-                   hover:scale-110 hover:shadow-xl hover:shadow-blue-500/40 transition-all"
-      >
-        <FaFacebookF size={20} />
-      </a>
-    </div>
-  );
-}
-
 /* ================= HOME ================= */
 export default function Home() {
   return (
     <div className="w-full bg-white text-gray-800 overflow-x-hidden">
+      <Navbar />
       {/* ================= HERO ================= */}
       <section className="relative px-6 py-32 bg-gradient-to-br from-green-50 via-white to-amber-50 overflow-hidden">
         <motion.div
@@ -102,21 +62,23 @@ export default function Home() {
             transition={{ delay: 0.5 }}
             className="mt-12 flex flex-col sm:flex-row justify-center gap-5"
           >
-            <Link
-              to="/products"
-              className="bg-green-600 text-white px-12 py-4 rounded-full font-bold shadow-xl shadow-green-200
-                         hover:bg-green-700 hover:shadow-2xl hover:-translate-y-1 transition-all"
-            >
-              Explore Our Dairy Range
-            </Link>
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+              <Link
+                to="/products"
+                className="inline-block bg-gradient-to-r from-green-600 to-emerald-500 text-white px-12 py-4 rounded-full font-bold shadow-xl shadow-green-200 hover:shadow-2xl hover:shadow-green-300 transition-all"
+              >
+                View Products
+              </Link>
+            </motion.div>
 
-            <Link
-              to="/contact"
-              className="px-12 py-4 rounded-full font-bold border-2 border-gray-200
-                         hover:border-green-600 hover:text-green-600 transition-all"
-            >
-              Get in Touch
-            </Link>
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+              <Link
+                to="/contact"
+                className="inline-block px-12 py-4 rounded-full font-bold border-2 border-gray-200 hover:border-green-600 hover:text-green-600 bg-white transition-all shadow-sm hover:shadow-md"
+              >
+                Get in Touch
+              </Link>
+            </motion.div>
           </motion.div>
         </div>
       </section>
@@ -291,54 +253,7 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* ================= FOOTER ================= */}
-      <footer className="bg-zinc-950 text-zinc-400 px-6 py-24">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-14">
-          <div className="md:col-span-2">
-            <h3 className="text-white text-3xl font-black mb-6">
-              AKSHARA FOODS
-            </h3>
-            <p className="max-w-md text-lg leading-relaxed">
-              Redefining dairy standards with a focus on quality, transparency,
-              and modern nutrition.
-            </p>
-            <SocialLinks />
-          </div>
-
-          <div>
-            <h4 className="text-white font-bold mb-6 uppercase tracking-widest text-sm">
-              Navigation
-            </h4>
-            <ul className="space-y-4 text-sm">
-              <li className="hover:text-green-500 transition">Products</li>
-              <li className="hover:text-green-500 transition">
-                Quality Process
-              </li>
-              <li className="hover:text-green-500 transition">
-                Sustainability
-              </li>
-              <li className="hover:text-green-500 transition">Contact</li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-white font-bold mb-6 uppercase tracking-widest text-sm">
-              Contact Us
-            </h4>
-            <p className="text-sm leading-loose">
-              📍 Settikarai, Dharmapuri, TamilNadu - 636704
-              <br />
-              📧 admin@aksharafoods.com <br />
-              📞 +7806807919
-            </p>
-          </div>
-        </div>
-
-        <div className="max-w-6xl mx-auto mt-20 pt-8 border-t border-zinc-800 text-center text-xs">
-          © {new Date().getFullYear()} Akshara Foods Group. Crafted for
-          Excellence.
-        </div>
-      </footer>
+      <Footer />
 
       {/* ================= FLOATING WHATSAPP ================= */}
       <a
